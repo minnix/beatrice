@@ -1,0 +1,20 @@
+:8080 {
+	root * {$SITE_ROOT:/srv}
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8081 {
+			flush_interval -1
+		}
+	}
+
+	@static path /fonts/* /images/* /sounds/*
+	header @static Cache-Control "public, max-age=604800"
+
+	@revalidate not path /fonts/* /images/* /sounds/*
+	header @revalidate Cache-Control "no-cache"
+
+	file_server {
+		hide .* server Caddyfile README.md OFL.txt
+	}
+}

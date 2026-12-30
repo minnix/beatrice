@@ -1,0 +1,43 @@
+{
+  "name": "Beatrice",
+  "short_name": "Beatrice",
+  "description": "Beatrice reads your writing and suggests edits for you to review.",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "theme_color": "#F5F4F2",
+  "background_color": "#F5F4F2",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "auto",
+  "lang": "en",
+  "categories": [
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "images/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/1.png",
+      "sizes": "720x1280",
+      "type": "image/png"
+    },
+    {
+      "src": "images/2.png",
+      "sizes": "720x1280",
+      "type": "image/png"
+    }
+  ]
+}
