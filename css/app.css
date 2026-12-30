@@ -92,7 +92,7 @@ body {
   z-index: -1;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(100deg, #F8F7F5 12%, #E6E4E2 52%, #C9C8C7);
+  background: var(--page);
   pointer-events: none;
 }
 
