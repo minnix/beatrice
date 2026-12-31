@@ -4,6 +4,7 @@ const PRECACHE_URLS = [
   '/',
   '/manifest.json',
   '/css/app.css',
+  '/js/desk.js',
   '/js/prose.js',
   '/js/app.js',
   '/js/paper.js',

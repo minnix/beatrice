@@ -35,6 +35,7 @@
 <link rel="icon" href="images/favicon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="fonts/paper.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/desk.js"></script>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -60,6 +61,10 @@
 </div>
 </div>
 <button type="button" class="beatrice" id="beatrice" aria-live="polite" title="Get edits from Beatrice, your AI editor">Beatrice</button>
+<button type="button" class="switch" id="switch" aria-label="Switch to evening" title="Switch to evening">
+<svg class="moon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.84473 4.19678c-.4299 1.3744-.82326 3.88572 1.125 5.83402 1.94787 1.9474 4.45747 1.5528 5.83207 1.123-.5365 2.7149-2.9294 4.7625-5.8018 4.7627-3.26758 0-5.91682-2.6485-5.91699-5.916 0-2.87217 2.04727-5.26684 4.76172-5.80372Z" stroke="currentColor" stroke-width="1.5"/></svg>
+<svg class="sun" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="4.25" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 9.25V10.75H1V9.25H3.5Z" fill="currentColor"/><path d="M19 9.25V10.75H16.5V9.25H19Z" fill="currentColor"/><path d="M5.93427 4.87324L4.87361 5.9339L3.10584 4.16613L4.1665 3.10547L5.93427 4.87324Z" fill="currentColor"/><path d="M16.8942 15.8332L15.8336 16.8939L14.0658 15.1261L15.1265 14.0654L16.8942 15.8332Z" fill="currentColor"/><path d="M9.25 16.5H10.75V19H9.25V16.5Z" fill="currentColor"/><path d="M9.25 1H10.75V3.5H9.25V1Z" fill="currentColor"/><path d="M4.87324 14.0657L5.9339 15.1264L4.16613 16.8942L3.10547 15.8335L4.87324 14.0657Z" fill="currentColor"/><path d="M15.8332 3.10577L16.8939 4.16643L15.1261 5.9342L14.0654 4.87354L15.8332 3.10577Z" fill="currentColor"/></svg>
+</button>
 <div class="tip" id="tip" role="dialog" aria-labelledby="tipTitle" hidden>
 <p class="title" id="tipTitle"></p>
 <p id="tipText" aria-live="polite"></p>

@@ -4,7 +4,7 @@ Beatrice is an AI editor who lives under your page. You write something clumsy, 
 
 **Try it here:** https://beatrice-vqi.sprites.app
 
-![Beatrice](images/cover.png)
+![Beatrice on the day desk](images/cover.png)
 
 I built this for [Hackmas](https://fly.io/hackmas/) by Fly.io.
 
@@ -21,6 +21,10 @@ You get one sheet of paper and a typewriter sound. As you type, the page highlig
 The highlights run right in your browser, so no AI is needed for those.
 
 When you want a second opinion, click **Beatrice**. She reads the whole page and shows you her edits one at a time. You can replace, skip, or save each one for later. She's an AI and she gets things wrong sometimes, so give every edit a quick look.
+
+Prefer to write at night? Select the moon in the top right corner to switch to the evening desk, and the sun to switch back.
+
+![Beatrice on the evening desk](images/evening.png)
 
 ## How it works
 
@@ -53,6 +57,7 @@ To get Beatrice's edits, run it on a Sprite that has a Gemini connector. The ser
 ## What's inside
 
 * `index.html` is the page
+* `js/desk.js` switches between the day and evening desk
 * `js/prose.js` finds the highlights
 * `js/app.js` runs the page and shows the edits
 * `server/rewrite.mjs` is Beatrice

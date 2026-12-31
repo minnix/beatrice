@@ -514,6 +514,7 @@ const FAILURES = {
 const MET_KEY = 'beatrice-met';
 const INTRODUCTION = 'Beatrice is your AI editor. She reads your writing and suggests edits for you to review. AI can make mistakes, so check each edit.';
 const beatrice = $('beatrice');
+const deskSwitch = $('switch');
 let met = read(MET_KEY) === 'yes';
 let edits = [];
 let remark = '';
@@ -715,6 +716,20 @@ const askGemini = async () => {
   focusTip();
 };
 
+const showDesk = (name) => {
+  setDesk(name);
+  const label = currentDesk() === 'evening' ? 'Switch to day' : 'Switch to evening';
+  deskSwitch.setAttribute('aria-label', label);
+  deskSwitch.title = label;
+};
+
+const switchDesk = () => {
+  const desk = currentDesk() === 'evening' ? 'day' : 'evening';
+  write(DESK_KEY, desk);
+  if (reducedMotion.matches || !document.startViewTransition) showDesk(desk);
+  else document.startViewTransition(() => showDesk(desk));
+};
+
 const markAt = (x, y) => [...marks.querySelectorAll('mark')].find((mark) => {
   const box = mark.getBoundingClientRect();
   return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
@@ -881,8 +896,9 @@ note.addEventListener('click', (e) => {
   else closeTip();
 });
 
-[tip, beatrice].forEach((item) => item.addEventListener('mousedown', (e) => e.preventDefault()));
+[tip, beatrice, deskSwitch].forEach((item) => item.addEventListener('mousedown', (e) => e.preventDefault()));
 beatrice.addEventListener('click', (e) => askBeatrice(e.detail === 0));
+deskSwitch.addEventListener('click', switchDesk);
 tipFix.addEventListener('click', applyFix);
 tipAsk.addEventListener('click', askGemini);
 $('tipClose').addEventListener('click', closeTip);
@@ -906,6 +922,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('storage', (e) => {
+  if (e.key === DESK_KEY) showDesk(e.newValue);
   if (e.key !== NOTE_KEY || e.newValue === null || e.newValue === note.value) return;
   clearTimeout(saveTimer);
   dirty = false;
@@ -923,6 +940,7 @@ window.addEventListener('pagehide', save);
 window.addEventListener('resize', fitViewport);
 window.visualViewport?.addEventListener('resize', fitViewport);
 
+showDesk(currentDesk());
 note.value = read(NOTE_KEY) ?? '';
 note.setSelectionRange(note.value.length, note.value.length);
 
